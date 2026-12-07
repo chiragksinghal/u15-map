@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>U15 universities in Canada</title>
+
+  <!-- Same fonts westerngazette.ca loads: DM Sans (body text) and Noto Serif (headlines) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Noto+Serif:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    /* Transparent so the map sits directly on the article's own background */
+    html, body {
+      margin: 0;
+      font-family: "DM Sans", sans-serif;   /* Gazette body font */
+      color: #000000;
+      background: transparent;
+    }
+    #wrap {
+      position: relative;   /* the tooltip is positioned inside this box */
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    #map {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .uni {
+      fill: #4f2683;        /* Western purple; change to taste */
+      stroke: #ffffff;
+      stroke-width: 1.5;
+      cursor: pointer;
+    }
+    .uni:hover,
+    .uni:focus {
+      fill: #d4a017;
+      outline: none;
+    }
+    #tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: #ffffff;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-family: "Noto Serif", serif;     /* Gazette headline font */
+      font-weight: 500;
+      font-size: 15px;
+      line-height: 1.3;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+      opacity: 0;
+      transition: opacity 0.12s;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div id="wrap">
+    <svg id="map" viewBox="0 0 960 420" role="img" aria-label="Map of Canada showing the 15 U15 research universities"></svg>
+    <div id="tooltip"></div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/proj4@2"></script>
+  <script src="script.js?v=1"></script>
+</body>
+</html>
