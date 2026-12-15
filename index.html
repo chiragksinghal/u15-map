@@ -83,6 +83,26 @@
       outline: none;
     }
 
+    /* ---------- Credits ---------- */
+    #credits {
+      display: flex;
+      flex-wrap: wrap;          /* the two credits stack when the map is narrow */
+      gap: 2px 18px;
+      margin: 8px 0 0 0;
+      font-size: 12px;
+      line-height: 1.4;
+      color: #666666;
+    }
+    #credits a {
+      color: inherit;           /* same grey as the rest of the credits */
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    #credits a:hover,
+    #credits a:focus {
+      color: var(--uni-color);
+    }
+
     /* ---------- Tooltip ---------- */
     #tooltip {
       position: absolute;
@@ -113,12 +133,19 @@
 <body>
   <div id="wrap">
     <div id="legend" aria-hidden="true">
-      <span class="key"><span class="swatch member"></span>U-15 Universities part of Scholars at Risk</span>
-      <span class="key"><span class="swatch non-member"></span>U-15 Universities not a part of Scholars at Risk</span>
+      <span class="key"><span class="swatch member"></span>U15 universities part of Scholars at Risk</span>
+      <span class="key"><span class="swatch non-member"></span>U15 universities not a part of Scholars at Risk</span>
     </div>
 
     <!-- viewBox is cropped to the land itself (x 24–937, y 0–383), trimming the basemap's empty margins -->
     <svg id="map" viewBox="24 0 913 383" role="img" aria-label="Map of Canada showing the 15 U15 research universities and whether each is part of Scholars at Risk"></svg>
+
+    <div id="credits">
+      <!-- target="_blank" opens the link in a new tab instead of inside the embedded frame -->
+      <span>Source: <a href="https://www.scholarsatrisk.org/sections/sar-canada/#members" target="_blank" rel="noopener noreferrer">SAR-Canada</a></span>
+      <span>Chart: Chirag K Singhal</span>
+    </div>
+
     <div id="tooltip"></div>
   </div>
 
