@@ -13,7 +13,7 @@
   <style>
     /* One colour for every square and the legend; change it here only */
     :root {
-      --uni-color: #1f5fa8;   /* Western purple */
+      --uni-color: #1f5fa8;   /* blue */
       --hover-color: #d4a017;
     }
 
@@ -33,7 +33,7 @@
     /* ---------- Legend ---------- */
     #legend {
       display: flex;
-      flex-wrap: wrap;          /* the two keys stack on narrow phones */
+      flex-wrap: wrap;          /* the two keys stack when the map is narrow */
       gap: 6px 22px;
       font-size: 14px;
       line-height: 1.3;
@@ -113,17 +113,18 @@
 <body>
   <div id="wrap">
     <div id="legend" aria-hidden="true">
-      <span class="key"><span class="swatch member"></span>Member of Scholars at Risk</span>
-      <span class="key"><span class="swatch non-member"></span>Not a member of Scholars at Risk</span>
+      <span class="key"><span class="swatch member"></span>Universities part of Scholars at Risk</span>
+      <span class="key"><span class="swatch non-member"></span>Universities not a part of Scholars at Risk</span>
     </div>
 
     <!-- viewBox is cropped to the land itself (x 24–937, y 0–383), trimming the basemap's empty margins -->
-    <svg id="map" viewBox="24 0 913 383" role="img" aria-label="Map of Canada showing the 15 U15 research universities and whether each is a member of Scholars at Risk"></svg>
+    <svg id="map" viewBox="24 0 913 383" role="img" aria-label="Map of Canada showing the 15 U15 research universities and whether each is part of Scholars at Risk"></svg>
     <div id="tooltip"></div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
   <script src="https://cdn.jsdelivr.net/npm/proj4@2"></script>
-  <script src="script.js"></script>
+  <!-- Bump ?v= every time you change script.js, so browsers fetch the new copy instead of an old saved one -->
+  <script src="script.js?v=2"></script>
 </body>
 </html>
