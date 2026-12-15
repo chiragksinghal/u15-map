@@ -7,6 +7,10 @@ const svg = d3.select("#map");
 const wrap = document.getElementById("wrap");
 const tooltip = d3.select("#tooltip");
 
+// Universities that are NOT part of Scholars at Risk (drawn as hollow squares).
+// Uses the short_name column from data/u15_universities.csv.
+const NON_MEMBERS = new Set(["UCalgary", "Laval", "USask"]);
+
 // ---------- 2. Matching QGIS: lon/lat → pixels ----------
 // The QGIS layout is in EPSG:3347 (Statistics Canada Lambert), so its
 // Extents are in METRES, not degrees. proj4 converts each university's
@@ -48,13 +52,14 @@ d3.csv("data/u15_universities.csv", d3.autoType).then(universities => {
     const [nx, ny] = NUDGE[d.short_name] || [0, 0];
     d.px = px + nx;
     d.py = py + ny;
+    d.sar = !NON_MEMBERS.has(d.short_name); // true = Scholars at Risk member
   });
 
   svg.append("g")
     .selectAll("rect")
     .data(universities)
     .join("rect")
-    .attr("class", "uni")
+    .attr("class", d => d.sar ? "uni member" : "uni non-member")
     .attr("width", SQUARE_SIZE)
     .attr("height", SQUARE_SIZE)
     // x/y is a square's top-left corner, so shift back by half its size
@@ -62,20 +67,26 @@ d3.csv("data/u15_universities.csv", d3.autoType).then(universities => {
     .attr("x", d => d.px - SQUARE_SIZE / 2)
     .attr("y", d => d.py - SQUARE_SIZE / 2)
     .attr("tabindex", 0) // lets keyboard users Tab between dots
-    .attr("aria-label", d => d.name)
+    .attr("aria-label", d => `${d.name}, ${membershipText(d)}`)
     .on("pointerenter", (event, d) => showTooltip(event, d))
     .on("pointermove", (event) => moveTooltip(event))
     .on("pointerleave", hideTooltip)
     .on("focus", (event, d) => showTooltipAtDot(event, d))
     .on("blur", hideTooltip);
 
+  sendHeight();
+
 }).catch(err => {
   console.error("Could not load data:", err);
 });
 
 // ---------- 5. Tooltip helpers ----------
+function membershipText(d) {
+  return d.sar ? "Member of Scholars at Risk" : "Not a member of Scholars at Risk";
+}
+
 function tooltipHTML(d) {
-  return d.name;
+  return `${d.name}<span class="tip-sub">${membershipText(d)}</span>`;
 }
 
 function showTooltip(event, d) {
@@ -107,9 +118,20 @@ function placeTooltip(px, py) {
 
   tooltip
     .style("left", `${Math.max(0, left)}px`)
-    .style("top", `${Math.max(0, py - 40)}px`);
+    .style("top", `${Math.max(0, py - 48)}px`);
 }
 
 function hideTooltip() {
   tooltip.style("opacity", 0);
 }
+
+// ---------- 6. Tell the article how tall the graphic is ----------
+// The legend adds height above the map, so the iframe can't rely on a fixed
+// aspect ratio. embed.js listens for this message and resizes the iframe.
+function sendHeight() {
+  const h = Math.ceil(wrap.getBoundingClientRect().height);
+  window.parent.postMessage({ gazetteHeight: h }, "*");
+}
+
+new ResizeObserver(sendHeight).observe(wrap);
+window.addEventListener("load", sendHeight);

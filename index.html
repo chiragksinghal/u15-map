@@ -11,6 +11,12 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;700&family=Noto+Serif:wght@500&display=swap" rel="stylesheet">
 
   <style>
+    /* One colour for every square and the legend; change it here only */
+    :root {
+      --uni-color: #1f5fa8;   /* Western purple */
+      --hover-color: #d4a017;
+    }
+
     /* Transparent so the map sits directly on the article's own background */
     html, body {
       margin: 0;
@@ -23,22 +29,61 @@
       max-width: 960px;
       margin: 0 auto;
     }
+
+    /* ---------- Legend ---------- */
+    #legend {
+      display: flex;
+      flex-wrap: wrap;          /* the two keys stack on narrow phones */
+      gap: 6px 22px;
+      font-size: 14px;
+      line-height: 1.3;
+      margin: 0 0 10px 0;
+    }
+    .key {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .swatch {
+      width: 12px;
+      height: 12px;
+      box-sizing: border-box;
+      flex: none;
+    }
+    .swatch.member {
+      background: var(--uni-color);
+    }
+    .swatch.non-member {
+      background: #ffffff;
+      border: 2px solid var(--uni-color);
+    }
+
+    /* ---------- Map ---------- */
     #map {
       width: 100%;
       height: auto;
       display: block;
     }
     .uni {
-      fill: #4f2683;        /* Western purple; change to taste */
+      cursor: pointer;
+    }
+    .uni.member {
+      fill: var(--uni-color);
       stroke: #ffffff;
       stroke-width: 1.5;
-      cursor: pointer;
+    }
+    .uni.non-member {
+      fill: #ffffff;            /* white inside so the square reads as hollow */
+      stroke: var(--uni-color);
+      stroke-width: 2;
     }
     .uni:hover,
     .uni:focus {
-      fill: #d4a017;
+      fill: var(--hover-color);
       outline: none;
     }
+
+    /* ---------- Tooltip ---------- */
     #tooltip {
       position: absolute;
       pointer-events: none;
@@ -55,11 +100,25 @@
       transition: opacity 0.12s;
       white-space: nowrap;
     }
+    .tip-sub {
+      display: block;
+      margin-top: 2px;
+      font-family: "DM Sans", sans-serif;
+      font-weight: 400;
+      font-size: 13px;
+      color: #555555;
+    }
   </style>
 </head>
 <body>
   <div id="wrap">
-    <svg id="map" viewBox="0 0 960 420" role="img" aria-label="Map of Canada showing the 15 U15 research universities"></svg>
+    <div id="legend" aria-hidden="true">
+      <span class="key"><span class="swatch member"></span>Member of Scholars at Risk</span>
+      <span class="key"><span class="swatch non-member"></span>Not a member of Scholars at Risk</span>
+    </div>
+
+    <!-- viewBox is cropped to the land itself (x 24–937, y 0–383), trimming the basemap's empty margins -->
+    <svg id="map" viewBox="24 0 913 383" role="img" aria-label="Map of Canada showing the 15 U15 research universities and whether each is a member of Scholars at Risk"></svg>
     <div id="tooltip"></div>
   </div>
 
